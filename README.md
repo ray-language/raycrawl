@@ -141,7 +141,7 @@ las hasta `2 × per-host` URLs que ya estaban en ella).
 ## Hallazgos de dogfood
 
 Registrados en `ray-apps/findings/` (campaña `raycrawl-1.27.95`, re-medida con 1.27.108 y 1.27.110,
-y `raycrawl-1.27.110`). Cerrados todos menos #469, y raycrawl ya usa lo que los resolvió:
+y `raycrawl-1.27.110`, re-medida con 1.27.129). Cerrados todos, y raycrawl ya usa lo que los resolvió:
 
 | # | Tipo | Qué faltaba | Cerrado en | Lo que usa raycrawl ahora |
 |---:|---|---|---|---|
@@ -154,7 +154,7 @@ y `raycrawl-1.27.110`). Cerrados todos menos #469, y raycrawl ya usa lo que los 
 | 369 | B | mensaje distinto en VM y nativo para un handle de otro dominio | 1.27.108 | — |
 | 370 | E | `net/http` sin streaming sobre una conexión persistente | net 0.17.0 | `http.pool_stream`, un pool por host (de 2,5× a 5× en nativo) |
 | 371 | E | `net/webserver.quiet()` dejaba pasar los `Broken pipe` de los cortes del cliente | net 0.17.0 | — (los tests ya no ensucian stderr) |
-| 469 | D/E | `url.escape_unsafe` dice imitar al navegador con un `href`, pero codifica los espacios de los extremos y los `\t`/`\n` en vez de quitarlos (`"  /x"` se resuelve como ruta relativa) | abierto | rodeo: `urlnorm.escape_href` limpia antes |
+| 469 | D/E | `url.escape_unsafe` dice imitar al navegador con un `href`, pero codifica los espacios de los extremos y los `\t`/`\n` en vez de quitarlos (`"  /x"` se resuelve como ruta relativa) | 1.27.129 | `url.escape_unsafe` a secas (fuera `urlnorm.escape_href`) |
 
 Lo que salió bien: `spawn_isolated`, `spawn_local`, `scope` con cancelación, `try_join`, `try_call`,
 `select_timeout`, `try_send`/`try_recv` funcionaron a la primera **y con el mismo comportamiento en VM

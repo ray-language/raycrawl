@@ -15,12 +15,6 @@ pub struct Parts {
     path_query: string,
 }
 
-/// Cleans an `href` the way browsers do before parsing it: leading/trailing whitespace dropped,
-/// tabs and newlines inside removed, then `url.escape_unsafe` (spaces, non-ASCII…).
-pub fn escape_href(raw: string) -> string {
-    url.escape_unsafe(raw.trim().replace("\t", "").replace("\n", "").replace("\r", ""))
-}
-
 /// Normalizes the escapes of a path (or a robots.txt pattern) the same way as a full URL:
 /// unsafe characters escaped, unreserved escapes decoded, uppercase hex. Dot segments are kept
 /// (there is no host), and so are `*` and `$`.
@@ -35,7 +29,7 @@ fn default_port(scheme: string) -> int {
 /// Normalizes an absolute http(s) URL. `Err` for other schemes (mailto:, javascript:…), a
 /// missing host, or what `url.parse` rejects.
 pub fn normalize(raw: string) -> Result<string, string> {
-    let u = url.parse(url.normalize(escape_href(raw))?)?;
+    let u = url.parse(url.normalize(url.escape_unsafe(raw))?)?;
     if (u.scheme != "http" && u.scheme != "https") {
         return Result.Err("unsupported scheme '${u.scheme}'");
     }
@@ -67,7 +61,7 @@ pub fn normalize(raw: string) -> Result<string, string> {
 
 /// Resolves `href` against `base` (RFC 3986 §5.2) and normalizes the result.
 pub fn resolve(base: string, href: string) -> Result<string, string> {
-    let abs = url.resolve(base, escape_href(href))?;
+    let abs = url.resolve(base, url.escape_unsafe(href))?;
     normalize(abs)
 }
 
