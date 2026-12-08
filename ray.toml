@@ -2,7 +2,7 @@
 name = "raycrawl"
 version = "0.1.0"
 license = "Apache-2.0"
-# 1.27.129: re-measured (../findings/open/raycrawl-1.27.129.md): url.escape_unsafe cleans an href
+# 1.27.129: re-measured (../findings/closed/2026-12/raycrawl-1.27.129.md): url.escape_unsafe cleans an href
 # as a browser does (#469).
 raylang = "1.27.129"
 
